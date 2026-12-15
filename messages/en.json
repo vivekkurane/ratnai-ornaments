@@ -1,0 +1,85 @@
+{
+  "Metadata": {
+    "siteName": "Ratnai Ornaments",
+    "defaultTitle": "Ratnai Ornaments — Pure Silver. Timeless Tradition.",
+    "description": "Silver ornament manufacturers in Hupari, Kolhapur with 20+ years of craft. Baby & kids, women's, men's and traditional silver jewellery, wholesale and custom manufacturing."
+  },
+  "Brand": {
+    "tagline": "Pure Silver. Timeless Tradition."
+  },
+  "Nav": {
+    "label": "Main navigation",
+    "home": "Home",
+    "collections": "Collections",
+    "babyKids": "Baby & Kids",
+    "women": "Women",
+    "men": "Men",
+    "traditional": "Traditional",
+    "products": "All Products",
+    "customManufacturing": "Custom Manufacturing",
+    "wholesale": "Wholesale / B2B",
+    "about": "About Us",
+    "contact": "Contact",
+    "enquire": "Enquire",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "skipToContent": "Skip to main content"
+  },
+  "Language": {
+    "label": "Language",
+    "en": "English",
+    "mr": "मराठी",
+    "hi": "हिन्दी"
+  },
+  "Home": {
+    "eyebrow": "Silver ornament makers · Hupari, Kolhapur",
+    "title": "Silver, shaped by two decades of craft",
+    "subtitle": "From a baby's first anklet to heirloom traditional ornaments — designed and manufactured in Hupari, the heart of Maharashtra's silver craft, for families and businesses across India.",
+    "ctaCollections": "Explore collections",
+    "ctaWholesale": "Wholesale & custom orders",
+    "collectionsEyebrow": "Our collections",
+    "collectionsHeading": "Crafted for every generation",
+    "collection": {
+      "babyKids": "Little ornaments for life's first celebrations",
+      "women": "Everyday grace and festive radiance",
+      "men": "Bold silver, quietly crafted",
+      "traditional": "Heritage designs from Hupari"
+    },
+    "pillarsHeading": "Why families and businesses choose Ratnai",
+    "pillars": {
+      "experienceTitle": "20+ years of craft",
+      "experienceBody": "Two decades of making silver ornaments in Hupari's artisan tradition.",
+      "manufacturingTitle": "In-house manufacturing",
+      "manufacturingBody": "Designed and made by our own team, from casting to final polish.",
+      "customTitle": "Custom designs",
+      "customBody": "Share a sketch or reference — we craft it to your size and weight.",
+      "wholesaleTitle": "Wholesale & private label",
+      "wholesaleBody": "Bulk manufacturing and private-label ornaments for retailers."
+    },
+    "comingSoonNote": "Our full online catalogue is being prepared. Product photographs will be added soon."
+  },
+  "Footer": {
+    "about": "Silver ornament manufacturers with more than 20 years of experience, based in Hupari — Maharashtra's renowned silver craft centre.",
+    "explore": "Explore",
+    "business": "For business",
+    "visit": "Visit us",
+    "location": "Hupari, Taluka Hatkanangale, District Kolhapur, Maharashtra, India",
+    "contactPending": "Contact details will be published soon.",
+    "phone": "Phone",
+    "whatsapp": "WhatsApp",
+    "email": "Email",
+    "rights": "© {year} Ratnai Ornaments. All rights reserved.",
+    "imageNotice": "Images labelled “Photograph coming soon” are placeholders, not photographs of actual products."
+  },
+  "Common": {
+    "comingSoonTitle": "This page is being prepared",
+    "comingSoonBody": "We are crafting this section of our website. Please check back soon.",
+    "backHome": "Back to home",
+    "loading": "Loading…",
+    "errorTitle": "Something went wrong",
+    "errorBody": "We couldn't load this page. Please try again.",
+    "retry": "Try again",
+    "notFoundTitle": "Page not found",
+    "notFoundBody": "The page you are looking for does not exist or has moved."
+  }
+}

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="10" fill="#0B1730"/>
+  <path d="M10 60 V28 C10 18 18 12 32 8 C46 12 54 18 54 28 V60 Z" fill="none" stroke="#D4AF67" stroke-width="2.2"/>
+  <text x="32" y="47" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="24" font-weight="600" fill="#D4AF67" letter-spacing="-1">RO</text>
+</svg>

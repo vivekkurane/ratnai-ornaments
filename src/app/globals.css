@@ -1,0 +1,191 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/*
+ * Ratnai Ornaments brand tokens.
+ * Contrast (WCAG): gold #D4AF67 on navy 8.6:1 ✓ · gold on ivory 1.95:1 ✗ (decorative only)
+ * gold-deep #8A6A2B on ivory 4.7:1 ✓ (use for gold-coloured text on light surfaces)
+ * charcoal on ivory 14.6:1 ✓ · ivory on navy 16.8:1 ✓
+ */
+@theme inline {
+  /* Brand palette */
+  --color-navy: #0b1730;
+  --color-navy-950: #060d1c;
+  --color-navy-800: #14254a;
+  --color-navy-700: #1e3363;
+  --color-gold: #d4af67;
+  --color-gold-light: #e8d3a3;
+  --color-gold-deep: #8a6a2b;
+  --color-silver: #c0c0c0;
+  --color-silver-mist: #a9b0bf;
+  --color-ivory: #faf8f3;
+  --color-ivory-deep: #f2ede2;
+  --color-charcoal: #242424;
+
+  /* Typography */
+  --font-sans: var(--font-mukta), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-cormorant), var(--font-deva), Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* shadcn/ui semantic tokens */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+:root {
+  --background: #faf8f3;
+  --foreground: #242424;
+  --card: #ffffff;
+  --card-foreground: #242424;
+  --popover: #ffffff;
+  --popover-foreground: #242424;
+  --primary: #0b1730;
+  --primary-foreground: #faf8f3;
+  --secondary: #f2ede2;
+  --secondary-foreground: #0b1730;
+  --muted: #f2ede2;
+  --muted-foreground: #5c5a55;
+  --accent: #f3ead6;
+  --accent-foreground: #0b1730;
+  --destructive: #b42318;
+  --border: #e3dccb;
+  --input: #d8cfba;
+  --ring: #8a6a2b;
+  --radius: 0.375rem;
+  /* Devanagari display face per language (Marathi and Hindi letterforms differ). */
+  --font-deva: var(--font-tiro-mr);
+
+  --sidebar: #0b1730;
+  --sidebar-foreground: #e9e6df;
+  --sidebar-primary: #d4af67;
+  --sidebar-primary-foreground: #0b1730;
+  --sidebar-accent: #14254a;
+  --sidebar-accent-foreground: #faf8f3;
+  --sidebar-border: #1e3363;
+  --sidebar-ring: #d4af67;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/60;
+  }
+  html {
+    @apply font-sans;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  .font-heading {
+    font-family: var(--font-cormorant), var(--font-deva), Georgia, serif;
+  }
+  /* Devanagari needs more line height than Latin. */
+  :lang(hi) {
+    --font-deva: var(--font-tiro-hi);
+  }
+  :lang(mr),
+  :lang(hi) {
+    line-height: 1.7;
+  }
+  :lang(mr) :is(h1, h2, h3),
+  :lang(hi) :is(h1, h2, h3) {
+    line-height: 1.35;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* Fine jaali (lattice) texture for navy surfaces — decorative, very low contrast. */
+  .bg-jaali {
+    background-color: var(--color-navy);
+    background-image:
+      radial-gradient(circle at 50% 50%, rgb(212 175 103 / 0.07) 1.5px, transparent 1.6px),
+      linear-gradient(45deg, rgb(212 175 103 / 0.045) 1px, transparent 1px),
+      linear-gradient(-45deg, rgb(212 175 103 / 0.045) 1px, transparent 1px);
+    background-size:
+      28px 28px,
+      28px 28px,
+      28px 28px;
+  }
+  /* Gold hairline, used for frames and dividers. */
+  .hairline-gold {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      var(--color-gold) 20%,
+      var(--color-gold) 80%,
+      transparent
+    );
+    height: 1px;
+  }
+  .eyebrow {
+    @apply text-xs font-medium tracking-[0.28em] uppercase;
+  }
+  :lang(mr) .eyebrow,
+  :lang(hi) .eyebrow {
+    @apply text-sm tracking-normal normal-case;
+  }
+}
+
+/*
+ * Marathi/Hindi headings: Devanagari display face first (the Latin serif's
+ * metric fallback otherwise captures Devanagari and renders a system face),
+ * at its real weight — Tiro ships 400 only, so avoid synthetic bold.
+ * Unlayered so it wins over utility classes such as font-semibold.
+ */
+:lang(mr) :is(h1, h2, h3),
+:lang(hi) :is(h1, h2, h3) {
+  font-family: var(--font-deva), var(--font-cormorant), Georgia, serif;
+  font-weight: 400;
+}
