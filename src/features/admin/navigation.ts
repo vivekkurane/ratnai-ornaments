@@ -2,6 +2,8 @@ import type { AdminRole } from "@/types/database.types";
 
 const ALL: AdminRole[] = ["owner", "admin", "catalog_manager", "content_editor", "enquiry_manager"];
 const CATALOG: AdminRole[] = ["owner", "admin", "catalog_manager"];
+/** Roles that manage the catalogue (mirrors the RLS policies). */
+export const CATALOG_ROLES = CATALOG;
 const CONTENT: AdminRole[] = ["owner", "admin", "content_editor"];
 const ENQUIRY: AdminRole[] = ["owner", "admin", "enquiry_manager"];
 const SETTINGS: AdminRole[] = ["owner", "admin"];
@@ -26,22 +28,20 @@ export const adminNav: AdminNavGroup[] = [
   {
     label: "Catalogue",
     items: [
-      { href: "/admin/products", label: "Products", icon: "Gem", roles: CATALOG, phase: "P4" },
+      { href: "/admin/products", label: "Products", icon: "Gem", roles: CATALOG },
       {
         href: "/admin/categories",
         label: "Categories",
         icon: "FolderTree",
         roles: CATALOG,
-        phase: "P4",
       },
       {
         href: "/admin/collections",
         label: "Collections",
         icon: "Layers",
         roles: CATALOG,
-        phase: "P4",
       },
-      { href: "/admin/inventory", label: "Inventory", icon: "Boxes", roles: CATALOG, phase: "P4" },
+      { href: "/admin/inventory", label: "Inventory", icon: "Boxes", roles: CATALOG },
     ],
   },
   {

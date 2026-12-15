@@ -196,6 +196,18 @@ WhatsApp enquiries are click-to-chat links (`https://wa.me/<configured number>?t
 - `next_enquiry_reference()` → sequence-based reference.
 - Triggers: `set_updated_at`, `audit_row_change`, `apply_inventory_movement`, `ensure_single_primary_image`.
 
+### Admin save functions (P4, `security invoker`)
+
+Run as the signed-in admin, so RLS and audit triggers apply as for direct writes; each saves
+a record with its translations and links in one transaction.
+
+- `admin_save_product(payload jsonb)` → product + translations (en required; empty mr/hi removed) + collections.
+- `admin_save_category(payload jsonb)` → category + translations; refuses parent cycles.
+- `admin_save_collection(payload jsonb)` → collection + translations.
+- `admin_set_primary_image(image_id)`, `admin_reorder_product_images(product, image_ids[])`.
+
+Tested against the real migrations with PGlite in `tests/db` (runs with `npm test`; no Docker needed).
+
 ---
 
 ## 5. Row Level Security matrix

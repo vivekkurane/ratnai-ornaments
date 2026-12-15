@@ -408,6 +408,14 @@ export type Database = {
         Args: { grade: string };
         Returns: { rate_per_gram: number; effective_date: string }[];
       };
+      admin_save_product: { Args: { payload: Json }; Returns: string };
+      admin_save_category: { Args: { payload: Json }; Returns: string };
+      admin_save_collection: { Args: { payload: Json }; Returns: string };
+      admin_set_primary_image: { Args: { image_id: string }; Returns: undefined };
+      admin_reorder_product_images: {
+        Args: { product: string; image_ids: string[] };
+        Returns: undefined;
+      };
     };
     Enums: {
       locale_code: LocaleCode;

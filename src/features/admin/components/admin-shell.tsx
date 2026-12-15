@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { signOutAction } from "@/features/auth/actions";
 import type { CurrentAdmin } from "@/lib/auth/guards";
 import { navForRole, roleLabels } from "../navigation";
+import { AdminMobileNav } from "./admin-mobile-nav";
 import { AdminSidebarNav } from "./admin-sidebar";
 
 export function AdminShell({
@@ -38,6 +39,7 @@ export function AdminShell({
 
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b bg-white/90 px-4 backdrop-blur sm:px-6">
+          <AdminMobileNav groups={navForRole(admin.role)} />
           <Link href="/admin" className="flex items-center gap-2 md:hidden">
             <Emblem tone="navy" className="h-8" title="" />
             <span className="font-heading text-lg tracking-[0.18em] text-navy uppercase">
