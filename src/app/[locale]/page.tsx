@@ -1,5 +1,9 @@
 import { Award, Factory, Handshake, PencilRuler } from "lucide-react";
+import { locale as rootLocale } from "next/root-params";
 import { getTranslations } from "next-intl/server";
+import { ProductGrid } from "@/features/catalog/components/product-grid";
+import { getFeaturedProducts } from "@/features/catalog/queries";
+import { isAppLocale, routing } from "@/i18n/routing";
 import { Emblem, OrnamentDivider } from "@/components/brand/logo";
 import { collectionNav } from "@/config/navigation";
 import { Link } from "@/i18n/navigation";
@@ -7,6 +11,11 @@ import { Link } from "@/i18n/navigation";
 export default async function HomePage() {
   const t = await getTranslations("Home");
   const tNav = await getTranslations("Nav");
+  const rawLocale = await rootLocale();
+  const featured = await getFeaturedProducts(
+    isAppLocale(rawLocale) ? rawLocale : routing.defaultLocale,
+    4,
+  );
 
   const pillars = [
     { icon: Award, title: t("pillars.experienceTitle"), body: t("pillars.experienceBody") },
@@ -131,6 +140,30 @@ export default async function HomePage() {
           ))}
         </ul>
       </section>
+
+      {/* Featured products */}
+      {featured.length ? (
+        <section
+          className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8"
+          aria-labelledby="featured-heading"
+        >
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="eyebrow text-gold-deep">{t("featuredEyebrow")}</p>
+              <h2
+                id="featured-heading"
+                className="mt-2 font-heading text-3xl font-semibold text-navy"
+              >
+                {t("featuredHeading")}
+              </h2>
+            </div>
+            <Link href="/products" className="text-sm font-medium text-gold-deep hover:underline">
+              {t("viewAll")} →
+            </Link>
+          </div>
+          <ProductGrid products={featured} emptyTitle="" emptyBody="" />
+        </section>
+      ) : null}
 
       {/* Pillars */}
       <section className="border-y border-border bg-white/60" aria-labelledby="pillars-heading">

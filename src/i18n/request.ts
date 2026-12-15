@@ -39,7 +39,8 @@ function applyOverrides(
     const path = [...namespace.split("."), ...key.split(".")];
     let node: Messages = out;
     for (const segment of path.slice(0, -1)) {
-      if (!isPlainObject(node[segment])) node[segment] = {};
+      // Arrays (e.g. "About.story.0") are containers too; only create missing nodes.
+      if (typeof node[segment] !== "object" || node[segment] === null) node[segment] = {};
       node = node[segment] as Messages;
     }
     node[path.at(-1)!] = value;

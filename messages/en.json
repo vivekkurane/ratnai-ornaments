@@ -23,7 +23,8 @@
     "enquire": "Enquire",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
-    "skipToContent": "Skip to main content"
+    "skipToContent": "Skip to main content",
+    "breadcrumb": "Breadcrumb"
   },
   "Language": {
     "label": "Language",
@@ -56,7 +57,10 @@
       "wholesaleTitle": "Wholesale & private label",
       "wholesaleBody": "Bulk manufacturing and private-label ornaments for retailers."
     },
-    "comingSoonNote": "Our full online catalogue is being prepared. Product photographs will be added soon."
+    "comingSoonNote": "Our full online catalogue is being prepared. Product photographs will be added soon.",
+    "featuredEyebrow": "Featured",
+    "featuredHeading": "Pieces from our workshop",
+    "viewAll": "View all products"
   },
   "Footer": {
     "about": "Silver ornament manufacturers with more than 20 years of experience, based in Hupari — Maharashtra's renowned silver craft centre.",
@@ -72,8 +76,6 @@
     "imageNotice": "Images labelled “Photograph coming soon” are placeholders, not photographs of actual products."
   },
   "Common": {
-    "comingSoonTitle": "This page is being prepared",
-    "comingSoonBody": "We are crafting this section of our website. Please check back soon.",
     "backHome": "Back to home",
     "loading": "Loading…",
     "errorTitle": "Something went wrong",
@@ -81,5 +83,299 @@
     "retry": "Try again",
     "notFoundTitle": "Page not found",
     "notFoundBody": "The page you are looking for does not exist or has moved."
+  },
+  "Catalog": {
+    "allProductsTitle": "All silver ornaments",
+    "allProductsDescription": "Browse our silver ornaments for babies and kids, women, men and traditional occasions. Search by name or product code.",
+    "productMetaDescription": "{name} — silver ornament by Ratnai Ornaments, Hupari. Product code {code}. Enquire for the latest price.",
+    "placeholderLabel": "Photograph coming soon",
+    "availability": {
+      "in_stock": "In stock",
+      "made_to_order": "Made to order",
+      "out_of_stock": "Out of stock",
+      "discontinued": "Discontinued"
+    },
+    "customisable": "Customisable",
+    "customisableNote": "Can be made to your size or design",
+    "notTranslated": "Shown in English",
+    "demoNotice": "Demo catalogue — fictional items shown for development only. Not real products.",
+    "filters": {
+      "search": "Search",
+      "searchPlaceholder": "Name or product code",
+      "category": "Category",
+      "collection": "Collection",
+      "availability": "Availability",
+      "sort": "Sort by",
+      "any": "All",
+      "apply": "Apply",
+      "clear": "Clear filters"
+    },
+    "sort": {
+      "featured": "Featured",
+      "newest": "Newest",
+      "code": "Product code"
+    },
+    "resultsCount": "{count, plural, =0 {No products} one {# product} other {# products}}",
+    "empty": {
+      "filteredTitle": "No matching products",
+      "filteredBody": "Try a different search or remove some filters.",
+      "catalogTitle": "Our catalogue is being prepared",
+      "catalogBody": "Products will appear here soon. Meanwhile, contact us for designs, prices and custom orders."
+    },
+    "pagination": {
+      "nav": "Pagination",
+      "previous": "Previous",
+      "next": "Next",
+      "status": "Page {page} of {count}"
+    },
+    "showImage": "Show image {n}",
+    "code": "Product code",
+    "category": "Category",
+    "collections": "Collections",
+    "purity": "Silver purity",
+    "purityOnRequest": "Details on request",
+    "netWeight": "Silver weight",
+    "grossWeight": "Gross weight",
+    "weightNote": "Handmade ornaments vary slightly in weight. The exact weight is confirmed with your order.",
+    "size": "Size",
+    "selectSize": "Choose a size",
+    "sizeHint": "Not sure of the size? Ask us — we can guide you or make it to measure.",
+    "requestPrice": "Request latest price",
+    "requestPriceNote": "Prices follow the daily silver rate. We'll share the current price, including making charges, when you enquire.",
+    "enquire": {
+      "whatsapp": "Enquire on WhatsApp",
+      "email": "Enquire by email",
+      "form": "Send an enquiry",
+      "emailSubject": "Enquiry: {code} – {name}",
+      "message": {
+        "intro": "Hello Ratnai Ornaments, I'm interested in this product. Please share the latest price and availability.",
+        "product": "Product",
+        "link": "Link"
+      }
+    },
+    "description": "About this piece",
+    "care": "Caring for your silver",
+    "related": "You may also like"
+  },
+  "Cta": {
+    "title": "Let's talk silver",
+    "body": "Ask about a design, a custom piece or a trade order. We'll reply with details and the latest price.",
+    "contact": "Contact us",
+    "whatsapp": "Chat on WhatsApp",
+    "whatsappMessage": "Hello Ratnai Ornaments, I have an enquiry."
+  },
+  "About": {
+    "metaTitle": "About us",
+    "metaDescription": "Ratnai Ornaments: silver ornament manufacturers in Hupari, Kolhapur with more than 20 years of experience.",
+    "eyebrow": "Our story",
+    "title": "Two decades of silver craft from Hupari",
+    "intro": "We design and manufacture silver ornaments for families, retailers and businesses — rooted in Hupari's long tradition of silver work.",
+    "storyEyebrow": "Where we come from",
+    "storyTitle": "Made in Hupari",
+    "story": [
+      "Ratnai Ornaments was born in Hupari, a town in Kolhapur district whose name is known across Maharashtra and beyond for silver anklets and ornaments.",
+      "For more than 20 years we have designed and manufactured silver ornaments — delicate pieces for babies and children, traditional designs passed down through generations, and everyday jewellery for women and men.",
+      "Today we serve families as well as retailers and businesses, bringing Hupari's handcraft traditions together with consistent quality for wholesale, custom and private-label orders."
+    ],
+    "craftEyebrow": "Our craft",
+    "craftTitle": "From design to finished ornament",
+    "craftIntro": "Every piece passes through skilled hands at each stage.",
+    "craftSteps": [
+      {
+        "title": "Design",
+        "body": "A traditional pattern, a new idea or a customer's sketch becomes a workable design."
+      },
+      {
+        "title": "Crafting",
+        "body": "Silver is shaped, joined and detailed by experienced artisans."
+      },
+      {
+        "title": "Finishing",
+        "body": "Pieces are smoothed and polished for comfort and a lasting shine."
+      },
+      {
+        "title": "Inspection",
+        "body": "Each piece is checked for finish and fit before it leaves the workshop."
+      },
+      {
+        "title": "Dispatch",
+        "body": "Orders are packed with care for families and trade customers alike."
+      }
+    ],
+    "valuesEyebrow": "What we stand for",
+    "valuesTitle": "Our promise",
+    "values": [
+      {
+        "title": "Honest silver",
+        "body": "Purity and weight are stated clearly and confirmed with every order."
+      },
+      {
+        "title": "Living craft",
+        "body": "Designs shaped by Hupari's artisan tradition and refined over two decades."
+      },
+      {
+        "title": "Dependable supply",
+        "body": "Consistent quality and clear timelines for wholesale and custom orders."
+      },
+      {
+        "title": "For every generation",
+        "body": "Ornaments for a baby's first celebration through to heirloom pieces."
+      }
+    ]
+  },
+  "Custom": {
+    "metaTitle": "Custom silver ornament manufacturing",
+    "metaDescription": "Have a silver ornament made to your design, size and weight by Ratnai Ornaments in Hupari, Kolhapur.",
+    "eyebrow": "Made for you",
+    "title": "Custom manufacturing",
+    "intro": "Share a sketch, photo or idea and we will craft it in silver — to your size, weight and quantity.",
+    "offerEyebrow": "What we make",
+    "offerTitle": "Your design, our craft",
+    "offers": [
+      {
+        "title": "Your design",
+        "body": "Bring a sketch, photograph or reference and we turn it into a finished ornament."
+      },
+      {
+        "title": "Your size and weight",
+        "body": "Made to the length, size and weight you need."
+      },
+      {
+        "title": "Special occasions",
+        "body": "Keepsakes for naming ceremonies, weddings, festivals and gifts."
+      },
+      {
+        "title": "Repeat and bulk orders",
+        "body": "Once approved, a design can be made again or in quantity."
+      }
+    ],
+    "processEyebrow": "How it works",
+    "processTitle": "Five simple steps",
+    "steps": [
+      {
+        "title": "Share your idea",
+        "body": "Send us your design reference and requirements."
+      },
+      {
+        "title": "Design and quotation",
+        "body": "We confirm design details, purity, weight and an estimate based on the current silver rate."
+      },
+      {
+        "title": "Approval",
+        "body": "You approve the design and quotation before work begins."
+      },
+      {
+        "title": "Crafting",
+        "body": "Our artisans make your piece and check it carefully."
+      },
+      {
+        "title": "Delivery",
+        "body": "Collect your order or arrange dispatch."
+      }
+    ],
+    "prepareEyebrow": "Before you enquire",
+    "prepareTitle": "Helpful details to share",
+    "prepareIntro": "The more you can tell us, the faster we can give an accurate quotation.",
+    "checklistTitle": "Please include",
+    "checklist": [
+      "A sketch, photo or reference of the design",
+      "Required size or length",
+      "Approximate weight or budget",
+      "Silver purity required",
+      "Quantity",
+      "When you need it"
+    ],
+    "ctaTitle": "Start your custom order",
+    "ctaBody": "Tell us about the piece you have in mind and we will get back to you with the next steps.",
+    "ctaPrimary": "Send a custom enquiry",
+    "ctaWhatsapp": "Discuss on WhatsApp",
+    "whatsappMessage": "Hello Ratnai Ornaments, I would like to discuss a custom silver ornament."
+  },
+  "Wholesale": {
+    "metaTitle": "Wholesale, bulk & private-label silver ornaments",
+    "metaDescription": "Wholesale silver ornaments, bulk manufacturing and private-label production from Ratnai Ornaments, Hupari, Kolhapur.",
+    "eyebrow": "For business",
+    "title": "Wholesale & B2B",
+    "intro": "A manufacturing partner for jewellers, retailers and distributors — from ready designs to private-label production.",
+    "servicesEyebrow": "What we offer",
+    "servicesTitle": "Built for trade",
+    "servicesIntro": "Minimum quantities, lead times and trade terms are shared on enquiry, based on your requirements.",
+    "services": [
+      {
+        "title": "Bulk manufacturing",
+        "body": "Ornaments made in quantity with consistent finish and weight."
+      },
+      {
+        "title": "Private label",
+        "body": "Pieces made to your specifications, ready to sell under your brand."
+      },
+      {
+        "title": "Exclusive designs",
+        "body": "Designs developed for your customers and your market."
+      },
+      {
+        "title": "Catalogue supply",
+        "body": "Regular supply of our ready designs for your store."
+      }
+    ],
+    "howEyebrow": "How it works",
+    "howTitle": "From enquiry to dispatch",
+    "steps": [
+      {
+        "title": "Enquiry",
+        "body": "Tell us about your business and what you need."
+      },
+      {
+        "title": "Requirements",
+        "body": "We discuss designs, purity, weights, quantities and timelines."
+      },
+      {
+        "title": "Samples and quotation",
+        "body": "Review samples or designs with a quotation based on the current silver rate."
+      },
+      {
+        "title": "Production",
+        "body": "Your order is manufactured and checked."
+      },
+      {
+        "title": "Dispatch",
+        "body": "Orders are packed and dispatched as agreed."
+      }
+    ],
+    "prepareEyebrow": "Before you enquire",
+    "prepareTitle": "What helps us quote quickly",
+    "prepareIntro": "Share as much as you can — we will follow up for anything else.",
+    "checklistTitle": "Please include",
+    "checklist": [
+      "Business name and city",
+      "GSTIN, if applicable",
+      "Product types or design references",
+      "Quantity per design",
+      "Purity and weight requirements",
+      "Branding or packaging needs (for private label)",
+      "Required delivery date"
+    ],
+    "ctaTitle": "Become a trade partner",
+    "ctaBody": "Send us your requirements and we will respond with designs, terms and the latest prices.",
+    "ctaPrimary": "Send a wholesale enquiry",
+    "ctaWhatsapp": "Talk to us on WhatsApp",
+    "whatsappMessage": "Hello Ratnai Ornaments, I have a wholesale / B2B enquiry."
+  },
+  "Contact": {
+    "metaTitle": "Contact us",
+    "metaDescription": "Contact Ratnai Ornaments, Hupari, Kolhapur for product prices, custom orders and wholesale enquiries.",
+    "eyebrow": "Get in touch",
+    "title": "Contact us",
+    "intro": "Questions about a product, a custom design or a wholesale order? Reach us directly — we'll reply with details and the latest price.",
+    "channelsTitle": "Reach us",
+    "wholesaleEmail": "Wholesale email",
+    "whatsappMessage": "Hello Ratnai Ornaments, I have an enquiry.",
+    "productContext": "You're enquiring about product {code}. Please mention this code when you contact us.",
+    "formSoonTitle": "Online enquiry form — coming soon",
+    "formSoonBody": "Until then, please contact us by WhatsApp, phone or email. Mention the product code so we can help you faster.",
+    "openMap": "Open in Google Maps",
+    "visitNote": "Please contact us before visiting so the right person is available to help you.",
+    "businessTitle": "Trade and custom orders",
+    "businessBody": "Planning a bulk, private-label or custom order? See how we work."
   }
 }
