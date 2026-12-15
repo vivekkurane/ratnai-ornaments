@@ -120,6 +120,7 @@ export function ProductEnquiryPanel({
           href={{
             pathname: "/contact",
             query: { product: product.code, ...(sizeText ? { size: sizeText } : {}) },
+            hash: "enquiry",
           }}
           className="inline-flex h-12 items-center justify-center gap-2 rounded-sm bg-navy px-5 font-medium text-ivory transition-colors hover:bg-navy-800"
         >

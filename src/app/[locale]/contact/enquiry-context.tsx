@@ -1,5 +1,7 @@
-import { getTranslations } from "next-intl/server";
 import { z } from "zod";
+import { EnquiryForm } from "@/features/enquiries/components/enquiry-form";
+import { ENQUIRY_TYPES, type EnquiryType } from "@/features/enquiries/schema";
+import { publicEnv } from "@/lib/env";
 
 const contextSchema = z.object({
   product: z
@@ -8,26 +10,43 @@ const contextSchema = z.object({
     .optional()
     .catch(undefined),
   size: z.string().trim().max(60).optional().catch(undefined),
+  type: z.enum(ENQUIRY_TYPES).optional().catch(undefined),
 });
 
-/** Shows which product the visitor came from (until the P3 enquiry form uses it). */
-export async function EnquiryContext({
+const FORM_TYPES = ENQUIRY_TYPES.filter((t) => t !== "product");
+
+/**
+ * Reads `?product=&size=` (from a product page) and `?type=` (from the
+ * Wholesale / Custom pages) and opens the enquiry form pre-set accordingly.
+ */
+export async function EnquirySection({
   searchParams,
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const raw = await searchParams;
   const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
-  const { product, size } = contextSchema.parse({
+  const { product, size, type } = contextSchema.parse({
     product: first(raw.product),
     size: first(raw.size),
+    type: first(raw.type),
   });
-  if (!product) return null;
-  const t = await getTranslations("Contact");
+
+  const types: readonly EnquiryType[] = product ? ["product", ...FORM_TYPES] : FORM_TYPES;
+  const initialType: EnquiryType = product
+    ? "product"
+    : type && type !== "product"
+      ? type
+      : "general";
+
   return (
-    <p className="rounded-sm border border-gold/60 bg-white p-4 text-sm text-navy" role="status">
-      {t("productContext", { code: product })}
-      {size ? ` · ${size}` : null}
-    </p>
+    <EnquiryForm
+      // Remount when the context changes so defaults are applied again.
+      key={`${product ?? ""}|${size ?? ""}|${initialType}`}
+      types={types}
+      initialType={initialType}
+      product={product ? { code: product, size } : undefined}
+      turnstileSiteKey={publicEnv.NEXT_PUBLIC_TURNSTILE_SITE_KEY}
+    />
   );
 }

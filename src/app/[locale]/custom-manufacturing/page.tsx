@@ -69,7 +69,7 @@ export default async function CustomManufacturingPage() {
       <CtaBand
         title={t("ctaTitle")}
         body={t("ctaBody")}
-        primary={{ label: t("ctaPrimary"), href: "/contact?type=custom" }}
+        primary={{ label: t("ctaPrimary"), href: "/contact?type=custom_design#enquiry" }}
         whatsapp={{
           label: t("ctaWhatsapp"),
           number: settings.whatsappNumber,

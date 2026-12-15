@@ -2,6 +2,10 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+/* The site is light-only: `dark:` styles apply only under an explicit .dark class
+   (never set), not when the visitor's device prefers dark mode. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /*
  * Ratnai Ornaments brand tokens.
  * Contrast (WCAG): gold #D4AF67 on navy 8.6:1 ✓ · gold on ivory 1.95:1 ✗ (decorative only)

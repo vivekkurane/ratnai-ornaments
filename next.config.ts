@@ -19,6 +19,13 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
+  experimental: {
+    serverActions: {
+      // Enquiry attachments: up to 8 MB of files plus form fields.
+      // Keep below proxyClientMaxBodySize (10 MB default), which buffers the body first.
+      bodySizeLimit: "9mb",
+    },
+  },
   turbopack: {
     rules: {
       "*.css": {

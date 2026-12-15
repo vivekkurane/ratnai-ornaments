@@ -6,6 +6,8 @@ const serverSchema = z.object({
   TURNSTILE_SECRET_KEY: z.string().min(10).optional(),
   IP_HASH_SALT: z.string().min(32).optional(),
   RESEND_API_KEY: z.string().min(10).optional(),
+  /** Verified sender for enquiry notifications, e.g. "Ratnai Website <enquiries@your-domain>". */
+  RESEND_FROM_EMAIL: z.string().min(3).max(200).optional(),
 });
 
 const parsed = serverSchema.safeParse({
@@ -13,6 +15,7 @@ const parsed = serverSchema.safeParse({
   TURNSTILE_SECRET_KEY: process.env.TURNSTILE_SECRET_KEY || undefined,
   IP_HASH_SALT: process.env.IP_HASH_SALT || undefined,
   RESEND_API_KEY: process.env.RESEND_API_KEY || undefined,
+  RESEND_FROM_EMAIL: process.env.RESEND_FROM_EMAIL || undefined,
 });
 
 if (!parsed.success) {

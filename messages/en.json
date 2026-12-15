@@ -370,12 +370,104 @@
     "channelsTitle": "Reach us",
     "wholesaleEmail": "Wholesale email",
     "whatsappMessage": "Hello Ratnai Ornaments, I have an enquiry.",
-    "productContext": "You're enquiring about product {code}. Please mention this code when you contact us.",
-    "formSoonTitle": "Online enquiry form — coming soon",
-    "formSoonBody": "Until then, please contact us by WhatsApp, phone or email. Mention the product code so we can help you faster.",
     "openMap": "Open in Google Maps",
     "visitNote": "Please contact us before visiting so the right person is available to help you.",
     "businessTitle": "Trade and custom orders",
-    "businessBody": "Planning a bulk, private-label or custom order? See how we work."
+    "businessBody": "Planning a bulk, private-label or custom order? See how we work.",
+    "formTitle": "Send an enquiry"
+  },
+  "Enquiry": {
+    "intro": "Tell us what you are looking for. We reply with details and the latest price — there is no payment online.",
+    "requiredMark": "required",
+    "contactLegend": "Your contact details",
+    "detailsLegend": "Order details",
+    "contactHint": "Give a phone number or an email address — at least one, so we can reply.",
+    "productContext": "Enquiry about product {code}",
+    "types": {
+      "general": "General question",
+      "product": "This product",
+      "wholesale": "Wholesale / B2B purchase",
+      "bulk_manufacturing": "Bulk manufacturing",
+      "private_label": "Private label (your brand)",
+      "custom_design": "Custom design"
+    },
+    "typeHints": {
+      "general": "Anything else — availability, visiting us, care of silver.",
+      "product": "We'll reply with availability and the latest price for this piece.",
+      "wholesale": "For jewellers, retailers and distributors buying our ready designs.",
+      "bulk_manufacturing": "Large quantities of a design — ours or yours.",
+      "private_label": "Pieces made and finished for your own brand.",
+      "custom_design": "A piece made to your design. You can attach a sketch or photo."
+    },
+    "fields": {
+      "type": "What is your enquiry about?",
+      "name": "Your name",
+      "phone": "Phone / WhatsApp",
+      "phoneHint": "Indian mobile numbers can be written as 10 digits. Add + and the country code for other countries.",
+      "email": "Email",
+      "preferredContact": "How should we contact you?",
+      "preferredAny": "Any way is fine",
+      "preferred": {
+        "whatsapp": "WhatsApp",
+        "phone": "Phone call",
+        "email": "Email"
+      },
+      "companyName": "Business / shop name",
+      "gstNumber": "GSTIN",
+      "gstHint": "Optional — 15 characters.",
+      "city": "City",
+      "state": "State",
+      "quantity": "Quantity (pieces)",
+      "quantityHint": "An approximate number is fine.",
+      "size": "Size",
+      "productInterest": "Products of interest",
+      "productInterestHint": "For example: payal, bangles, toe rings, pooja articles.",
+      "brandName": "Your brand name",
+      "timeline": "When do you need it?",
+      "timelineHint": "For example: before Diwali, within 6 weeks.",
+      "message": "Your message",
+      "attachments": "Design references (optional)",
+      "attachmentsHint": "Up to 3 files — JPG, PNG, WebP or PDF, 5 MB each, 8 MB in total.",
+      "consent": "I agree that Ratnai Ornaments may store these details and contact me about this enquiry."
+    },
+    "messagePlaceholders": {
+      "general": "How can we help?",
+      "product": "Size, quantity, or anything you would like to know about this piece.",
+      "wholesale": "Which designs or categories, how often you order, and any requirements.",
+      "bulk_manufacturing": "Design, weight per piece, finish and packaging requirements.",
+      "private_label": "Your brand, designs you have in mind, stamping and packaging requirements.",
+      "custom_design": "Describe the piece: type, size, approximate weight, occasion, finish."
+    },
+    "privacyNote": "We use these details only to reply to your enquiry.",
+    "submit": "Send enquiry",
+    "submitting": "Sending…",
+    "errors": {
+      "required": "This field is required.",
+      "tooLong": "This is too long.",
+      "invalidEmail": "Enter a valid email address.",
+      "invalidPhone": "Enter a valid phone number.",
+      "invalidGst": "Enter a valid 15-character GSTIN.",
+      "invalidQuantity": "Enter a whole number of pieces.",
+      "contactRequired": "Give a phone number or an email address.",
+      "phoneForPreference": "Add a phone number to be contacted this way.",
+      "emailForPreference": "Add an email address to be contacted this way.",
+      "consentRequired": "Please tick this box so we can reply to you.",
+      "fixFields": "Please check the highlighted fields.",
+      "rateLimited": "Too many enquiries were sent from your connection. Please try again later, or contact us by WhatsApp or phone.",
+      "verificationFailed": "We could not confirm that you are not a robot. Please complete the check and try again.",
+      "unavailable": "The enquiry form is not available right now. Please contact us by WhatsApp, phone or email.",
+      "attachmentInvalid": "One of the files could not be accepted. Use up to 3 JPG, PNG, WebP or PDF files (5 MB each, 8 MB in total).",
+      "attachmentTooMany": "Attach up to 3 files.",
+      "attachmentTooLarge": "Files must be at most 5 MB each and 8 MB in total.",
+      "attachmentType": "Only JPG, PNG, WebP or PDF files can be attached.",
+      "server": "Something went wrong and your enquiry was not sent. Please try again, or contact us by WhatsApp or phone."
+    },
+    "success": {
+      "title": "Thank you — your enquiry has been sent",
+      "reference": "Your reference number:",
+      "body": "Our team will contact you soon. Please keep the reference number if you contact us about this enquiry.",
+      "demo": "Development preview: the database is not connected, so this enquiry was checked but not saved.",
+      "another": "Send another enquiry"
+    }
   }
 }

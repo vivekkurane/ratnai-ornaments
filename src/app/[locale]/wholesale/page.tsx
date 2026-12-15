@@ -64,7 +64,7 @@ export default async function WholesalePage() {
       <CtaBand
         title={t("ctaTitle")}
         body={t("ctaBody")}
-        primary={{ label: t("ctaPrimary"), href: "/contact?type=wholesale" }}
+        primary={{ label: t("ctaPrimary"), href: "/contact?type=wholesale#enquiry" }}
         whatsapp={{
           label: t("ctaWhatsapp"),
           number: settings.whatsappNumber,

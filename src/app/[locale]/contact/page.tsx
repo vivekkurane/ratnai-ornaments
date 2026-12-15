@@ -6,7 +6,8 @@ import { buildWhatsAppUrl } from "@/features/enquiries/whatsapp";
 import { getPublicBusinessSettings } from "@/features/settings/queries";
 import { Link } from "@/i18n/navigation";
 import { staticPageMetadata } from "@/lib/page-metadata";
-import { EnquiryContext } from "./enquiry-context";
+import { Skeleton } from "@/components/ui/skeleton";
+import { EnquirySection } from "./enquiry-context";
 
 export const generateMetadata = () => staticPageMetadata("Contact", "/contact");
 
@@ -68,49 +69,46 @@ export default async function ContactPage({ searchParams }: PageProps<"/[locale]
         crumbs={[{ label: tNav("home"), href: "/" }, { label: tNav("contact") }]}
       />
 
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1.3fr_1fr] lg:px-8">
-        <section aria-labelledby="channels-heading" className="space-y-6">
-          <Suspense fallback={null}>
-            <EnquiryContext searchParams={searchParams} />
-          </Suspense>
-          <h2 id="channels-heading" className="font-heading text-3xl font-semibold text-navy">
-            {t("channelsTitle")}
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1.6fr_1fr] lg:px-8">
+        <section id="enquiry" aria-labelledby="enquiry-heading" className="scroll-mt-28 space-y-6">
+          <h2 id="enquiry-heading" className="font-heading text-3xl font-semibold text-navy">
+            {t("formTitle")}
           </h2>
-          {channels.length ? (
-            <ul className="grid gap-4 sm:grid-cols-2">
-              {channels.map((c) => (
-                <li key={`${c.title}-${c.value}`}>
-                  <a
-                    href={c.href}
-                    {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                    className="flex h-full items-start gap-4 rounded-sm border border-border bg-white p-5 transition-colors hover:border-gold"
-                  >
-                    <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-navy text-gold">
-                      <c.icon aria-hidden="true" className="size-5" />
-                    </span>
-                    <span>
-                      <span className="block text-sm text-muted-foreground">{c.title}</span>
-                      <span className="mt-0.5 block font-medium break-all text-navy">
-                        {c.value}
-                      </span>
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="rounded-sm border border-dashed border-gold/60 bg-white/60 p-6 text-muted-foreground">
-              {tFooter("contactPending")}
-            </p>
-          )}
-
-          <div className="rounded-sm border border-gold/50 bg-accent p-6">
-            <h3 className="font-heading text-xl font-semibold text-navy">{t("formSoonTitle")}</h3>
-            <p className="mt-2 text-sm text-charcoal/80">{t("formSoonBody")}</p>
-          </div>
+          <Suspense fallback={<Skeleton className="h-[640px] w-full rounded-sm" />}>
+            <EnquirySection searchParams={searchParams} />
+          </Suspense>
         </section>
 
         <aside className="space-y-6">
+          <div className="rounded-sm border border-border bg-white p-6">
+            <h2 id="channels-heading" className="font-heading text-xl font-semibold text-navy">
+              {t("channelsTitle")}
+            </h2>
+            {channels.length ? (
+              <ul className="mt-4 space-y-3">
+                {channels.map((c) => (
+                  <li key={`${c.title}-${c.value}`}>
+                    <a
+                      href={c.href}
+                      {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                      className="flex items-start gap-3 rounded-sm p-1 transition-colors hover:text-gold-deep"
+                    >
+                      <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-navy text-gold">
+                        <c.icon aria-hidden="true" className="size-4" />
+                      </span>
+                      <span>
+                        <span className="block text-xs text-muted-foreground">{c.title}</span>
+                        <span className="block font-medium break-all text-navy">{c.value}</span>
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="mt-3 text-sm text-muted-foreground">{tFooter("contactPending")}</p>
+            )}
+          </div>
+
           <div className="rounded-sm border border-border bg-white p-6">
             <h2 className="flex items-center gap-2 font-heading text-xl font-semibold text-navy">
               <MapPin aria-hidden="true" className="size-5 text-gold-deep" />
