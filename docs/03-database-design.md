@@ -177,14 +177,14 @@ WhatsApp enquiries are click-to-chat links (`https://wa.me/<configured number>?t
 `business_name`, `tagline` (jsonb per locale), `address_line1/2`, `village_city` (Hupari), `taluka`, `district`, `state`, `postal_code`, `country`, `phone_primary`, `phone_secondary`, `whatsapp_number`, `email_general`, `email_wholesale`, `gstin`, `business_hours` (jsonb), `map_url`, `social_links` (jsonb), `years_of_experience int`, `default_price_display_mode`, pricing flags (3.3), `enquiry_notification_emails text[]`.
 **All contact fields start NULL** — the UI hides any contact method that is not configured. Nothing is invented.
 
-**`banners`** — `id`, `placement` (`home_hero`, `home_secondary`, `collection_<slug>`), `image_path`, `mobile_image_path`, `link_href`, `starts_at`, `ends_at`, `is_active`, `sort_order`.
+**`banners`** — `id`, `placement` (V1 uses `home` only — shown below the homepage hero; other slugs are reserved), `image_path`, `mobile_image_path`, `link_href`, `starts_at`, `ends_at`, `is_active`, `sort_order`.
 **`banner_translations`** — PK (`banner_id`, `locale`): `title`, `subtitle`, `cta_label`, `alt_text`.
 
-**`site_content`** — editable page sections (homepage story, about-us history, craftsmanship, wholesale benefits, FAQs).
+**`site_content`** — *reserved, unused in V1.* Website copy is edited through `translation_overrides` instead (see below and [10 — Back-office guide](10-back-office-guide.md)). Originally planned for editable page sections (homepage story, about-us history, craftsmanship, wholesale benefits, FAQs).
 `id`, `page` (`home`, `about`, `wholesale`, `custom`, `contact`), `section_key`, `sort_order`, `is_active`, `image_path`. Unique (`page`, `section_key`).
 **`site_content_translations`** — PK (`content_id`, `locale`): `heading`, `body` (restricted Markdown), `extra jsonb`.
 
-**`translation_overrides`** — PK (`locale`, `namespace`, `key`): `value text`, `updated_by`, `updated_at`. Overrides `messages/*.json` defaults.
+**`translation_overrides`** — PK (`locale`, `namespace`, `key`): `value text`, `updated_by`, `updated_at`. Overrides `messages/*.json` defaults. Edited in the back-office under *Website → Page content* and *Translations*; each value is checked against the English text's ICU placeholders/tags before saving, and is merged at request time (cached per locale, tag `translation-overrides:<locale>`).
 
 ---
 
@@ -195,6 +195,11 @@ WhatsApp enquiries are click-to-chat links (`https://wa.me/<configured number>?t
 - `current_silver_rate(grade uuid)` → numeric.
 - `next_enquiry_reference()` → sequence-based reference.
 - Triggers: `set_updated_at`, `audit_row_change`, `apply_inventory_movement`, `ensure_single_primary_image`.
+
+### Admin directory functions (P6, `security definer`, execute revoked from `anon`)
+
+- `admin_user_directory()` → id, name, role, active for every admin; rows only when the caller `is_admin()` (assignment lists, note authors).
+- `admin_users_overview()` → adds email, invite-pending and last sign-in from `auth.users`; rows only for owner/admin.
 
 ### Admin save functions (P4, `security invoker`)
 

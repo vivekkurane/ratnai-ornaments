@@ -3,6 +3,8 @@ import { locale as rootLocale } from "next/root-params";
 import { getTranslations } from "next-intl/server";
 import { ProductGrid } from "@/features/catalog/components/product-grid";
 import { getFeaturedProducts } from "@/features/catalog/queries";
+import { getLiveBanners } from "@/features/content/banners";
+import { HomeBanners } from "@/features/content/components/home-banners";
 import { isAppLocale, routing } from "@/i18n/routing";
 import { Emblem, OrnamentDivider } from "@/components/brand/logo";
 import { collectionNav } from "@/config/navigation";
@@ -12,10 +14,11 @@ export default async function HomePage() {
   const t = await getTranslations("Home");
   const tNav = await getTranslations("Nav");
   const rawLocale = await rootLocale();
-  const featured = await getFeaturedProducts(
-    isAppLocale(rawLocale) ? rawLocale : routing.defaultLocale,
-    4,
-  );
+  const locale = isAppLocale(rawLocale) ? rawLocale : routing.defaultLocale;
+  const [featured, banners] = await Promise.all([
+    getFeaturedProducts(locale, 4),
+    getLiveBanners("home", locale),
+  ]);
 
   const pillars = [
     { icon: Award, title: t("pillars.experienceTitle"), body: t("pillars.experienceBody") },
@@ -93,6 +96,8 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+
+      <HomeBanners banners={banners} label={t("bannersLabel")} />
 
       {/* Collections */}
       <section

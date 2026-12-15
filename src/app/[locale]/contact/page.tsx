@@ -1,5 +1,5 @@
 import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 import { PageHeader } from "@/components/layout/page-header";
 import { buildWhatsAppUrl } from "@/features/enquiries/whatsapp";
@@ -12,12 +12,15 @@ import { EnquirySection } from "./enquiry-context";
 export const generateMetadata = () => staticPageMetadata("Contact", "/contact");
 
 export default async function ContactPage({ searchParams }: PageProps<"/[locale]/contact">) {
-  const [t, tNav, tFooter, settings] = await Promise.all([
+  const [t, tNav, tFooter, settings, locale] = await Promise.all([
     getTranslations("Contact"),
     getTranslations("Nav"),
     getTranslations("Footer"),
     getPublicBusinessSettings(),
+    getLocale(),
   ]);
+  // Opening hours in the page language, else English.
+  const hours = settings.hours[locale] ?? settings.hours.en ?? null;
 
   const channels = [
     settings.whatsappNumber && {
@@ -114,7 +117,15 @@ export default async function ContactPage({ searchParams }: PageProps<"/[locale]
               <MapPin aria-hidden="true" className="size-5 text-gold-deep" />
               {tFooter("visit")}
             </h2>
-            <address className="mt-3 text-charcoal/85 not-italic">{tFooter("location")}</address>
+            <address className="mt-3 text-charcoal/85 not-italic">
+              {settings.address.length
+                ? settings.address.map((line, i) => (
+                    <span key={i} className="block">
+                      {line}
+                    </span>
+                  ))
+                : tFooter("location")}
+            </address>
             {settings.mapUrl ? (
               <a
                 href={settings.mapUrl}
@@ -125,8 +136,17 @@ export default async function ContactPage({ searchParams }: PageProps<"/[locale]
                 {t("openMap")}
               </a>
             ) : null}
+            {hours ? (
+              <p className="mt-4 flex gap-2 text-sm text-charcoal">
+                <Clock aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-gold-deep" />
+                <span>
+                  <span className="sr-only">{t("hoursLabel")}: </span>
+                  {hours}
+                </span>
+              </p>
+            ) : null}
             <p className="mt-4 flex gap-2 text-sm text-muted-foreground">
-              <Clock aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
+              {hours ? null : <Clock aria-hidden="true" className="mt-0.5 size-4 shrink-0" />}
               {t("visitNote")}
             </p>
           </div>

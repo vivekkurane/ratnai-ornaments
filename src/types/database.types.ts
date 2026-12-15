@@ -417,6 +417,23 @@ export type Database = {
         Args: { product: string; image_ids: string[] };
         Returns: undefined;
       };
+      admin_user_directory: {
+        Args: Record<string, never>;
+        Returns: { id: string; full_name: string; role: AdminRole; is_active: boolean }[];
+      };
+      admin_users_overview: {
+        Args: Record<string, never>;
+        Returns: {
+          id: string;
+          full_name: string;
+          role: AdminRole;
+          is_active: boolean;
+          email: string | null;
+          invited_pending: boolean;
+          last_sign_in_at: string | null;
+          created_at: string;
+        }[];
+      };
     };
     Enums: {
       locale_code: LocaleCode;

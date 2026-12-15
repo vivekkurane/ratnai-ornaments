@@ -583,7 +583,7 @@ async function getEnquirySummary(): Promise<DashboardData["enquiries"]> {
     supabase
       .from("enquiries")
       .select("id", { count: "exact", head: true })
-      .in("status", ["new", "in_progress"]),
+      .in("status", ["new", "in_progress", "quoted"]),
     supabase
       .from("enquiries")
       .select("id, reference, type, name, status, created_at")

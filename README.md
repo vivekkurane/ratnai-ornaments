@@ -55,3 +55,4 @@ Open http://localhost:3000 (redirects to `/en`). The public site runs without Su
 | [07 — Supabase Setup](docs/07-supabase-setup.md)         | Step-by-step dev project setup                         |
 | [08 — Enquiries Setup](docs/08-enquiries-setup.md)       | Email, WhatsApp, Turnstile, retention                  |
 | [09 — Pricing Setup](docs/09-pricing-setup.md)           | Rates, making charges, taxes, switching prices on      |
+| [10 — Back-office Guide](docs/10-back-office-guide.md)   | Enquiries, banners, page text, settings, staff         |

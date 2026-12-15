@@ -2,13 +2,17 @@ import type { AdminRole } from "@/types/database.types";
 
 const ALL: AdminRole[] = ["owner", "admin", "catalog_manager", "content_editor", "enquiry_manager"];
 const CATALOG: AdminRole[] = ["owner", "admin", "catalog_manager"];
-/** Roles that manage the catalogue (mirrors the RLS policies). */
-export const CATALOG_ROLES = CATALOG;
-/** Roles that manage taxes, rate corrections and business settings. */
-export const SETTINGS_ROLES: AdminRole[] = ["owner", "admin"];
 const CONTENT: AdminRole[] = ["owner", "admin", "content_editor"];
 const ENQUIRY: AdminRole[] = ["owner", "admin", "enquiry_manager"];
 const SETTINGS: AdminRole[] = ["owner", "admin"];
+/** Roles that manage the catalogue (mirrors the RLS policies). */
+export const CATALOG_ROLES = CATALOG;
+/** Roles that work the enquiry inbox. */
+export const ENQUIRY_ROLES = ENQUIRY;
+/** Roles that edit banners, page copy and language content. */
+export const CONTENT_ROLES = CONTENT;
+/** Roles that manage taxes, rate corrections and business settings. */
+export const SETTINGS_ROLES = SETTINGS;
 
 export type AdminNavItem = {
   href: string;
@@ -80,10 +84,9 @@ export const adminNav: AdminNavGroup[] = [
     items: [
       {
         href: "/admin/enquiries",
-        label: "All enquiries",
+        label: "Enquiries",
         icon: "Inbox",
         roles: ENQUIRY,
-        phase: "P6",
       },
     ],
   },
@@ -95,21 +98,18 @@ export const adminNav: AdminNavGroup[] = [
         label: "Banners",
         icon: "GalleryHorizontal",
         roles: CONTENT,
-        phase: "P6",
       },
       {
         href: "/admin/content",
         label: "Page content",
         icon: "FileText",
         roles: CONTENT,
-        phase: "P6",
       },
       {
         href: "/admin/translations",
         label: "Language content",
         icon: "Languages",
         roles: CONTENT,
-        phase: "P6",
       },
     ],
   },
@@ -121,9 +121,8 @@ export const adminNav: AdminNavGroup[] = [
         label: "Business settings",
         icon: "Settings",
         roles: SETTINGS,
-        phase: "P6",
       },
-      { href: "/admin/users", label: "Admin users", icon: "Users", roles: SETTINGS, phase: "P6" },
+      { href: "/admin/users", label: "Admin users", icon: "Users", roles: SETTINGS },
     ],
   },
 ];

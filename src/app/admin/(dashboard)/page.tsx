@@ -10,21 +10,13 @@ import {
   LOW_STOCK_THRESHOLD,
 } from "@/features/admin/catalog/queries";
 import { StatusBadge } from "@/features/admin/components/status-badge";
-import { CATALOG_ROLES, roleLabels } from "@/features/admin/navigation";
+import { ENQUIRY_STATUS_LABELS, ENQUIRY_TYPE_LABELS } from "@/features/admin/enquiries/schemas";
+import { CATALOG_ROLES, ENQUIRY_ROLES, roleLabels } from "@/features/admin/navigation";
 import { getPublicBusinessSettings } from "@/features/settings/queries";
 import { hasRole, requireAdmin } from "@/lib/auth/guards";
 
 export const metadata: Metadata = { title: "Overview" };
 
-const ENQUIRY_ROLES = ["owner", "admin", "enquiry_manager"] as const;
-const TYPE_LABELS: Record<string, string> = {
-  general: "General",
-  product: "Product",
-  wholesale: "Wholesale",
-  bulk_manufacturing: "Bulk",
-  private_label: "Private label",
-  custom_design: "Custom",
-};
 const dateTime = new Intl.DateTimeFormat("en-IN", {
   dateStyle: "medium",
   timeStyle: "short",
@@ -108,9 +100,8 @@ async function Overview() {
         <Stat
           label="Open enquiries"
           value={data.enquiries ? data.enquiries.open : "—"}
-          note={
-            data.enquiries ? "New or in progress. Inbox arrives in P6." : "Not part of your role."
-          }
+          href={data.enquiries ? "/admin/enquiries" : undefined}
+          note={data.enquiries ? "New, in progress or quoted." : "Not part of your role."}
         />
         <Stat
           label="Silver rate"
@@ -135,7 +126,9 @@ async function Overview() {
           <CardHeader>
             <CardTitle className="font-heading text-xl text-navy">Latest enquiries</CardTitle>
             <CardDescription>
-              The full inbox with status changes and notes arrives in P6.
+              <Link href="/admin/enquiries" className="text-gold-deep hover:underline">
+                Open the inbox →
+              </Link>
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -144,14 +137,24 @@ async function Overview() {
                 {data.enquiries.recent.map((e) => (
                   <li key={e.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 py-2">
                     <span className="font-mono text-xs">{e.reference}</span>
-                    <span className="font-medium text-navy">{e.name}</span>
-                    <span className="text-muted-foreground">{TYPE_LABELS[e.type] ?? e.type}</span>
+                    <Link
+                      href={`/admin/enquiries/${e.id}`}
+                      className="font-medium text-navy hover:underline"
+                    >
+                      {e.name}
+                    </Link>
+                    <span className="text-muted-foreground">
+                      {ENQUIRY_TYPE_LABELS[e.type as keyof typeof ENQUIRY_TYPE_LABELS] ?? e.type}
+                    </span>
                     <span className="ml-auto text-xs text-muted-foreground">
                       {dateTime.format(new Date(e.createdAt))}
                     </span>
                     <StatusBadge
-                      status={e.status === "new" ? "draft" : "inactive"}
-                      label={e.status.replace("_", " ")}
+                      status={e.status}
+                      label={
+                        ENQUIRY_STATUS_LABELS[e.status as keyof typeof ENQUIRY_STATUS_LABELS] ??
+                        e.status
+                      }
                     />
                   </li>
                 ))}

@@ -5,15 +5,24 @@ import { isAppLocale, routing, type AppLocale } from "./routing";
 
 type Messages = Record<string, unknown>;
 
+/**
+ * File messages plus admin edits. Order matters: English (with its edits) is
+ * the fallback for any key the locale file has not translated, so an edited
+ * English text also shows on Marathi/Hindi pages until they get their own;
+ * then the locale file, then the locale's own edits.
+ */
 async function loadMessages(locale: AppLocale): Promise<Messages> {
-  const [base, localized] = await Promise.all([
+  const [base, localized, englishEdits, ownEdits] = await Promise.all([
     import("../../messages/en.json").then((m) => m.default as Messages),
     locale === "en"
       ? Promise.resolve({} as Messages)
       : import(`../../messages/${locale}.json`).then((m) => m.default as Messages),
+    getTranslationOverrides("en"),
+    locale === "en" ? Promise.resolve([]) : getTranslationOverrides(locale),
   ]);
-  // English is the fallback for any key not yet translated.
-  return deepMerge(base, localized);
+  let messages = englishEdits.length ? applyOverrides(base, englishEdits) : base;
+  if (locale !== "en") messages = deepMerge(messages, localized);
+  return ownEdits.length ? applyOverrides(messages, ownEdits) : messages;
 }
 
 function deepMerge(target: Messages, source: Messages): Messages {
@@ -60,14 +69,5 @@ export default getRequestConfig(async ({ locale: explicitLocale }) => {
   }
   const locale: AppLocale = isAppLocale(candidate) ? candidate : routing.defaultLocale;
 
-  const [messages, overrides] = await Promise.all([
-    loadMessages(locale),
-    getTranslationOverrides(locale),
-  ]);
-
-  return {
-    locale,
-    timeZone: "Asia/Kolkata",
-    messages: overrides.length ? applyOverrides(messages, overrides) : messages,
-  };
+  return { locale, timeZone: "Asia/Kolkata", messages: await loadMessages(locale) };
 });

@@ -58,7 +58,9 @@ export function fromDbError(
     if (/stock_qty/.test(message)) {
       return { ok: false, message: "Not enough stock for that change." };
     }
-    if (/inside itself|English name/.test(message)) return { ok: false, message };
+    if (/inside itself|English name|your own|Only an owner/.test(message)) {
+      return { ok: false, message: message.replace(/\.?$/, ".") };
+    }
     return { ok: false, message: "Some values are not allowed. Check the form and try again." };
   }
   console.error("[admin]", error?.code, message);
@@ -84,3 +86,19 @@ export const idFrom = (formData: FormData, key = "id") => {
   const v = formData.get(key);
   return typeof v === "string" && /^[0-9a-f-]{36}$/i.test(v) ? v : null;
 };
+
+export const ENQUIRY_WORKERS: AdminRole[] = ["owner", "admin", "enquiry_manager"];
+export const CONTENT_WRITERS: AdminRole[] = ["owner", "admin", "content_editor"];
+
+/** Refreshes the current admin page after a change that no public page shows. */
+export function done(message: string): ActionState {
+  refresh();
+  return { ok: true, message };
+}
+
+/** Marks only the given public cache tags stale and refreshes the admin page. */
+export function published(message: string, ...tags: string[]): ActionState {
+  for (const tag of new Set(tags)) revalidateTag(tag, "max");
+  refresh();
+  return { ok: true, message };
+}

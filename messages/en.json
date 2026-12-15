@@ -60,7 +60,8 @@
     "comingSoonNote": "Our full online catalogue is being prepared. Product photographs will be added soon.",
     "featuredEyebrow": "Featured",
     "featuredHeading": "Pieces from our workshop",
-    "viewAll": "View all products"
+    "viewAll": "View all products",
+    "bannersLabel": "Highlights"
   },
   "Footer": {
     "about": "Silver ornament manufacturers with more than 20 years of experience, based in Hupari — Maharashtra's renowned silver craft centre.",
@@ -73,7 +74,9 @@
     "whatsapp": "WhatsApp",
     "email": "Email",
     "rights": "© {year} Ratnai Ornaments. All rights reserved.",
-    "imageNotice": "Images labelled “Photograph coming soon” are placeholders, not photographs of actual products."
+    "imageNotice": "Images labelled “Photograph coming soon” are placeholders, not photographs of actual products.",
+    "follow": "Follow us",
+    "gstin": "GSTIN"
   },
   "Common": {
     "backHome": "Back to home",
@@ -384,7 +387,8 @@
     "visitNote": "Please contact us before visiting so the right person is available to help you.",
     "businessTitle": "Trade and custom orders",
     "businessBody": "Planning a bulk, private-label or custom order? See how we work.",
-    "formTitle": "Send an enquiry"
+    "formTitle": "Send an enquiry",
+    "hoursLabel": "Business hours"
   },
   "Enquiry": {
     "intro": "Tell us what you are looking for. We reply with details and the latest price — there is no payment online.",

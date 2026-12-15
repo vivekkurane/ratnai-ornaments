@@ -7,6 +7,13 @@ import { getPublicBusinessSettings } from "@/features/settings/queries";
 import { Link } from "@/i18n/navigation";
 import { toWhatsAppDigits } from "@/lib/format";
 
+const SOCIAL_NAMES: Record<string, string> = {
+  instagram: "Instagram",
+  facebook: "Facebook",
+  youtube: "YouTube",
+  linkedin: "LinkedIn",
+};
+
 async function getCopyrightYear() {
   "use cache";
   cacheLife("days");
@@ -44,6 +51,13 @@ export async function SiteFooter() {
   ].filter(Boolean) as { icon: typeof Phone; label: string; value: string; href: string }[];
 
   const linkClass = "text-ivory/75 transition-colors hover:text-gold";
+  const address = settings.address.length
+    ? settings.address.map((line, i) => (
+        <span key={i} className="block">
+          {line}
+        </span>
+      ))
+    : t("location");
 
   return (
     <footer className="bg-jaali mt-auto border-t border-gold/25 text-ivory">
@@ -98,10 +112,10 @@ export async function SiteFooter() {
                     rel="noopener noreferrer"
                     className={linkClass}
                   >
-                    {t("location")}
+                    {address}
                   </a>
                 ) : (
-                  <span>{t("location")}</span>
+                  <span>{address}</span>
                 )}
               </p>
               {contacts.length ? (
@@ -118,13 +132,39 @@ export async function SiteFooter() {
                 <p className="text-ivory/60 italic">{t("contactPending")}</p>
               )}
             </address>
+            {settings.social.length ? (
+              <div className="mt-5">
+                <h2 className="eyebrow mb-2 font-sans text-gold">{t("follow")}</h2>
+                <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
+                  {settings.social.map((s) => (
+                    <li key={s.network}>
+                      <a
+                        href={s.url}
+                        target="_blank"
+                        rel="noopener noreferrer me"
+                        className={linkClass}
+                      >
+                        {SOCIAL_NAMES[s.network] ?? s.network}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
           </div>
         </div>
 
         <OrnamentDivider className="my-10 opacity-80" />
 
         <div className="flex flex-col gap-3 text-xs text-ivory/55 md:flex-row md:items-center md:justify-between">
-          <p>{t("rights", { year })}</p>
+          <p>
+            {t("rights", { year })}
+            {settings.gstin ? (
+              <span className="mt-1 block md:mt-0 md:ml-3 md:inline">
+                {t("gstin")}: {settings.gstin}
+              </span>
+            ) : null}
+          </p>
           <p className="max-w-xl md:text-right">{t("imageNotice")}</p>
         </div>
       </div>
