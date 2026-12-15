@@ -1,4 +1,5 @@
 import "server-only";
+import type { MakingCharge } from "@/features/pricing/calculate";
 import { resolveImageUrl } from "@/features/catalog/images";
 import { createClient } from "@/lib/supabase/server";
 import type {
@@ -248,6 +249,7 @@ export type AdminVariant = {
   stockQty: number;
   isActive: boolean;
   sortOrder: number;
+  making: MakingCharge | null;
 };
 
 export type AdminImage = {
@@ -261,6 +263,15 @@ export type AdminImage = {
   sortOrder: number;
   alt: Partial<Record<LocaleCode, string>>;
 };
+
+export type PriceDisplayMode = "request_price" | "calculated" | "hidden";
+
+export function toMaking(
+  type: MakingCharge["type"] | null,
+  value: number | string | null,
+): MakingCharge | null {
+  return type && value !== null ? { type, value: Number(value) } : null;
+}
 
 export type AdminProduct = {
   id: string;
@@ -278,6 +289,8 @@ export type AdminProduct = {
   isCustomisable: boolean;
   minOrderQtyWholesale: number | null;
   sortOrder: number;
+  priceDisplayMode: PriceDisplayMode;
+  making: MakingCharge | null;
   publishedAt: string | null;
   updatedAt: string;
   translations: TranslationMap<ProductTr>;
@@ -295,9 +308,10 @@ export async function getAdminProduct(id: string): Promise<AdminProduct | null> 
       `id, code, slug, category_id, status, availability, purity_grade_id, purity_verified,
        gross_weight_g, net_weight_g, weight_tolerance_note, is_featured, is_customisable,
        min_order_qty_wholesale, sort_order, published_at, updated_at,
+       price_display_mode, making_charge_type, making_charge_value,
        product_translations(locale, name, short_description, description, care_instructions, seo_title, seo_description),
        product_collections(collection_id),
-       product_variants(id, sku, size_label, variant_label, gross_weight_g, net_weight_g, availability, stock_qty, is_active, sort_order),
+       product_variants(id, sku, size_label, variant_label, gross_weight_g, net_weight_g, availability, stock_qty, is_active, sort_order, making_charge_type, making_charge_value),
        product_images(id, storage_path, width, height, is_primary, is_placeholder, sort_order, alt_text)`,
     )
     .eq("id", id)
@@ -321,6 +335,9 @@ export async function getAdminProduct(id: string): Promise<AdminProduct | null> 
         sort_order: number;
         published_at: string | null;
         updated_at: string;
+        price_display_mode: PriceDisplayMode;
+        making_charge_type: MakingCharge["type"] | null;
+        making_charge_value: number | null;
         product_translations: ProductTr[];
         product_collections: { collection_id: string }[];
         product_variants: {
@@ -334,6 +351,8 @@ export async function getAdminProduct(id: string): Promise<AdminProduct | null> 
           stock_qty: number;
           is_active: boolean;
           sort_order: number;
+          making_charge_type: MakingCharge["type"] | null;
+          making_charge_value: number | null;
         }[];
         product_images: {
           id: string;
@@ -367,6 +386,8 @@ export async function getAdminProduct(id: string): Promise<AdminProduct | null> 
     isCustomisable: p.is_customisable,
     minOrderQtyWholesale: p.min_order_qty_wholesale,
     sortOrder: p.sort_order,
+    priceDisplayMode: p.price_display_mode,
+    making: toMaking(p.making_charge_type, p.making_charge_value),
     publishedAt: p.published_at,
     updatedAt: p.updated_at,
     translations: byLocale(p.product_translations),
@@ -383,6 +404,7 @@ export async function getAdminProduct(id: string): Promise<AdminProduct | null> 
         stockQty: v.stock_qty,
         isActive: v.is_active,
         sortOrder: v.sort_order,
+        making: toMaking(v.making_charge_type, v.making_charge_value),
       }))
       .sort((a, b) => a.sortOrder - b.sortOrder || a.sku.localeCompare(b.sku)),
     images: p.product_images

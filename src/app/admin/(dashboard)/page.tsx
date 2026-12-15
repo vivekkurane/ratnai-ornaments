@@ -115,10 +115,11 @@ async function Overview() {
         <Stat
           label="Silver rate"
           value={rateToday ? "Today ✓" : data.silverRate ? "Not today" : "Not set"}
+          href={catalog ? "/admin/pricing/silver-rates" : undefined}
           note={
             data.silverRate
-              ? `Last entered for ${data.silverRate.effectiveDate}. Rates are managed in P5.`
-              : "Rates are entered in the Pricing module (P5)."
+              ? `Last entered for ${data.silverRate.effectiveDate}.`
+              : "Enter rates under Pricing → Silver rates."
           }
         />
         <Stat

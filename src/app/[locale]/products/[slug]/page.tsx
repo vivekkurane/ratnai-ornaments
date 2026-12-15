@@ -1,4 +1,3 @@
-import { Info } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { locale as rootLocale } from "next/root-params";
@@ -9,6 +8,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { AvailabilityBadge } from "@/features/catalog/components/availability-badge";
 import { ProductEnquiryPanel } from "@/features/catalog/components/product-enquiry-panel";
 import { ProductGallery } from "@/features/catalog/components/product-gallery";
+import { PriceBox } from "@/features/catalog/components/price-box";
 import { ProductGrid } from "@/features/catalog/components/product-grid";
 import {
   getProduct,
@@ -17,9 +17,10 @@ import {
   getRelatedProducts,
   usingDemoCatalog,
 } from "@/features/catalog/queries";
+import { getProductPricing } from "@/features/pricing/queries";
 import { getPublicBusinessSettings } from "@/features/settings/queries";
 import { Link } from "@/i18n/navigation";
-import { isAppLocale, type AppLocale } from "@/i18n/routing";
+import { intlLocale, isAppLocale, type AppLocale } from "@/i18n/routing";
 import { publicEnv } from "@/lib/env";
 import { formatGrams } from "@/lib/format";
 import { JsonLd } from "@/lib/json-ld";
@@ -83,7 +84,14 @@ async function ProductContent({ params }: { params: Promise<{ slug: string; loca
   ]);
   if (!product) notFound();
 
-  const related = relations ? await getRelatedProducts(relations, locale) : [];
+  const [related, pricing] = await Promise.all([
+    relations ? getRelatedProducts(relations, locale) : [],
+    product.priceDisplayMode === "calculated" ? getProductPricing(product.id) : null,
+  ]);
+  const rateDateFormat = new Intl.DateTimeFormat(intlLocale[locale], {
+    dateStyle: "medium",
+    timeZone: "UTC",
+  });
   const url = `${publicEnv.NEXT_PUBLIC_SITE_URL}/${locale}/products/${product.slug}`;
   const primaryCollection = product.collections[0];
   const availabilityLabels = {
@@ -203,13 +211,31 @@ async function ProductContent({ params }: { params: Promise<{ slug: string; loca
             </div>
 
             {product.priceDisplayMode !== "hidden" ? (
-              <div className="mt-6 rounded-sm border border-gold/50 bg-white p-5">
-                <p className="font-heading text-2xl font-semibold text-navy">{t("requestPrice")}</p>
-                <p className="mt-1 flex gap-2 text-sm text-muted-foreground">
-                  <Info aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-gold-deep" />
-                  {t("requestPriceNote")}
-                </p>
-              </div>
+              <PriceBox
+                pricing={pricing}
+                sizes={
+                  new Map(
+                    product.variants.map((v) => [
+                      v.id,
+                      [v.sizeLabel, v.variantLabel].filter(Boolean).join(" · ") || v.sku,
+                    ]),
+                  )
+                }
+                formatDate={(iso) => rateDateFormat.format(new Date(`${iso}T00:00:00Z`))}
+                labels={{
+                  requestPrice: t("requestPrice"),
+                  requestPriceNote: t("requestPriceNote"),
+                  indicative: t("price.indicative"),
+                  disclaimer: t.raw("price.disclaimer") as string,
+                  breakup: t("price.breakup"),
+                  silver: t.raw("price.silver") as string,
+                  making: t("price.making"),
+                  rounding: t("price.rounding"),
+                  total: t("price.total"),
+                  size: t("size"),
+                  onRequest: t("price.onRequest"),
+                }}
+              />
             ) : null}
 
             <div className="mt-6">

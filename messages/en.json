@@ -142,6 +142,16 @@
     "sizeHint": "Not sure of the size? Ask us — we can guide you or make it to measure.",
     "requestPrice": "Request latest price",
     "requestPriceNote": "Prices follow the daily silver rate. We'll share the current price, including making charges, when you enquire.",
+    "price": {
+      "indicative": "Indicative price",
+      "disclaimer": "Based on the silver rate of {date}. Prices change with the daily rate; the final price is confirmed when you enquire.",
+      "breakup": "See price breakup",
+      "silver": "Silver value ({weight} × {rate}/g)",
+      "making": "Making charges",
+      "rounding": "Rounding",
+      "total": "Total",
+      "onRequest": "Price on request"
+    },
     "enquire": {
       "whatsapp": "Enquire on WhatsApp",
       "email": "Enquire by email",

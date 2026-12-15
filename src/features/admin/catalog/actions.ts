@@ -1,13 +1,20 @@
 "use server";
 
-import { refresh, revalidateTag } from "next/cache";
+import { revalidateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { CATALOG_TAG } from "@/features/catalog/queries";
 import { PRODUCT_IMAGES_BUCKET } from "@/features/catalog/images";
 import { sniffFileType } from "@/features/enquiries/server/attachments";
-import { requireAdmin } from "@/lib/auth/guards";
-import { createClient } from "@/lib/supabase/server";
-import type { AdminRole, Json } from "@/types/database.types";
+import type { Json } from "@/types/database.types";
+import type { ActionState } from "../action-state";
+import {
+  adminClient,
+  CATALOG_WRITERS,
+  fromDbError,
+  idFrom,
+  invalid,
+  saved,
+} from "../action-helpers";
 import { readImageSize } from "./image-size";
 import {
   categorySchema,
@@ -16,76 +23,12 @@ import {
   IMAGE_RULES,
   imageDetailsSchema,
   imageUploadSchema,
-  issuesToFieldErrors,
   productSchema,
   stockMovementSchema,
   variantSchema,
 } from "./schemas";
 
-export type ActionState = {
-  ok: boolean;
-  message?: string;
-  fieldErrors?: Record<string, string>;
-} | null;
-
-const CATALOG_ROLES: AdminRole[] = ["owner", "admin", "catalog_manager"];
-
-/** Re-checks the role on every call: pages are not a security boundary. */
-async function catalogClient() {
-  await requireAdmin(CATALOG_ROLES);
-  return createClient();
-}
-
-type DbError = { code?: string; message?: string } | null;
-
-const UNIQUE_FIELDS: [RegExp, string, string][] = [
-  [/products_code_key/, "code", "Another product already uses this code"],
-  [/products_slug_key/, "slug", "Another product already uses this slug"],
-  [/product_variants_sku_key/, "sku", "Another size/variant already uses this SKU"],
-  [/categories_slug_key/, "slug", "Another category already uses this slug"],
-  [/collections_slug_key/, "slug", "Another collection already uses this slug"],
-];
-
-/** Turns database errors into messages an admin can act on, without internals. */
-function fromDbError(error: DbError, fallback = "Could not save. Please try again."): ActionState {
-  const message = error?.message ?? "";
-  if (error?.code === "23505") {
-    const hit = UNIQUE_FIELDS.find(([re]) => re.test(message));
-    if (hit) return { ok: false, message: hit[2], fieldErrors: { [hit[1]]: hit[2] } };
-    return { ok: false, message: "That value is already in use." };
-  }
-  if (error?.code === "42501") return { ok: false, message: "Your role cannot make this change." };
-  if (error?.code === "P0002") return { ok: false, message: "This item no longer exists." };
-  if (error?.code === "23514" || error?.code === "P0001") {
-    if (/stock_qty/.test(message)) {
-      return { ok: false, message: "Not enough stock for that change." };
-    }
-    if (/inside itself|English name/.test(message)) return { ok: false, message };
-    return { ok: false, message: "Some values are not allowed. Check the form and try again." };
-  }
-  console.error("[admin/catalog]", error?.code, message);
-  return { ok: false, message: fallback };
-}
-
-function invalid(issues: Parameters<typeof issuesToFieldErrors>[0]): ActionState {
-  return {
-    ok: false,
-    message: "Please correct the highlighted fields.",
-    fieldErrors: issuesToFieldErrors(issues),
-  };
-}
-
-/** Public pages read the catalogue from cache; mark it stale and refresh this page. */
-function saved(message: string): ActionState {
-  revalidateTag(CATALOG_TAG, "max");
-  refresh();
-  return { ok: true, message };
-}
-
-const idFrom = (formData: FormData, key = "id") => {
-  const v = formData.get(key);
-  return typeof v === "string" && /^[0-9a-f-]{36}$/i.test(v) ? v : null;
-};
+const catalogClient = () => adminClient(CATALOG_WRITERS);
 
 // ---------------------------------------------------------------------------
 // Products

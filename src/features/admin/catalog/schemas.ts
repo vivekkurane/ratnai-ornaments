@@ -238,8 +238,32 @@ export const variantSchema = z
       .transform((v) => v || null),
     is_active: checkbox,
     sort_order: sortOrder,
+    // Optional size-level making charge; empty = use the product's.
+    making_charge_type: z
+      .enum(["", "fixed", "per_gram"])
+      .optional()
+      .transform((v) => v || null),
+    making_charge_value: z
+      .string()
+      .optional()
+      .transform((v, ctx) => {
+        const t = v?.trim().replace(/,/g, "");
+        if (!t) return null;
+        if (!/^\d{1,8}(\.\d{1,2})?$/.test(t)) {
+          ctx.addIssue({ code: "custom", message: "Enter rupees with at most 2 decimals" });
+          return z.NEVER;
+        }
+        return Number(t);
+      }),
   })
   .superRefine((v, ctx) => {
+    if (Boolean(v.making_charge_type) !== (v.making_charge_value !== null)) {
+      ctx.addIssue({
+        code: "custom",
+        path: [v.making_charge_type ? "making_charge_value" : "making_charge_type"],
+        message: v.making_charge_type ? "Enter the amount" : "Choose how the charge is calculated",
+      });
+    }
     if (!v.size_label && !v.variant_label) {
       ctx.addIssue({
         code: "custom",

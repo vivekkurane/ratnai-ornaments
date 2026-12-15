@@ -131,7 +131,7 @@ View/function `current_silver_rate(grade)` = latest row with `effective_date ≤
 
 **`pricing_settings`** (columns on `business_settings`, see 3.6): `prices_globally_enabled bool default false`, `price_rounding` (`none` | `nearest_1` | `nearest_10`), `show_price_breakup bool`.
 
-Pricing is computed in application code (see Architecture §7). An optional SQL function `product_price_quote(product_id, variant_id)` may be added later for consistency checks.
+Pricing is computed in application code (`src/features/pricing/calculate.ts`, see Architecture §7) from the output of `public_price_inputs()` (migration `20261216000001`). The same migration adds a `before insert` trigger on `products` that applies `business_settings.default_price_display_mode`. Making charges: `variant → product → category default`. Setup steps: [09-pricing-setup.md](09-pricing-setup.md).
 
 ### 3.4 Inventory
 

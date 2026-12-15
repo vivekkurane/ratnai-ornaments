@@ -4,6 +4,8 @@ const ALL: AdminRole[] = ["owner", "admin", "catalog_manager", "content_editor",
 const CATALOG: AdminRole[] = ["owner", "admin", "catalog_manager"];
 /** Roles that manage the catalogue (mirrors the RLS policies). */
 export const CATALOG_ROLES = CATALOG;
+/** Roles that manage taxes, rate corrections and business settings. */
+export const SETTINGS_ROLES: AdminRole[] = ["owner", "admin"];
 const CONTENT: AdminRole[] = ["owner", "admin", "content_editor"];
 const ENQUIRY: AdminRole[] = ["owner", "admin", "enquiry_manager"];
 const SETTINGS: AdminRole[] = ["owner", "admin"];
@@ -48,25 +50,28 @@ export const adminNav: AdminNavGroup[] = [
     label: "Pricing",
     items: [
       {
+        href: "/admin/pricing/purity-grades",
+        label: "Purity grades",
+        icon: "BadgeCheck",
+        roles: CATALOG,
+      },
+      {
         href: "/admin/pricing/silver-rates",
         label: "Silver rates",
         icon: "TrendingUp",
         roles: CATALOG,
-        phase: "P5",
       },
       {
         href: "/admin/pricing/making-charges",
         label: "Making charges",
         icon: "Hammer",
         roles: CATALOG,
-        phase: "P5",
       },
       {
         href: "/admin/pricing/taxes",
         label: "Taxes & charges",
         icon: "Percent",
         roles: SETTINGS,
-        phase: "P5",
       },
     ],
   },

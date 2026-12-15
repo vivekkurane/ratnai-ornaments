@@ -53,3 +53,5 @@ Open http://localhost:3000 (redirects to `/en`). The public site runs without Su
 | [05 — Setup Requirements](docs/05-setup-requirements.md) | Accounts, env vars, business inputs                    |
 | [06 — Risks & Security](docs/06-risks-and-security.md)   | Risk register, controls, open questions                |
 | [07 — Supabase Setup](docs/07-supabase-setup.md)         | Step-by-step dev project setup                         |
+| [08 — Enquiries Setup](docs/08-enquiries-setup.md)       | Email, WhatsApp, Turnstile, retention                  |
+| [09 — Pricing Setup](docs/09-pricing-setup.md)           | Rates, making charges, taxes, switching prices on      |

@@ -17,7 +17,7 @@ import { toast } from "sonner";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import type { ActionState } from "../catalog/actions";
+import type { ActionState } from "../action-state";
 
 /** Shared field styling for native inputs in the back-office. */
 export const inputClass =

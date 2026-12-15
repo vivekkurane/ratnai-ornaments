@@ -408,6 +408,7 @@ export type Database = {
         Args: { grade: string };
         Returns: { rate_per_gram: number; effective_date: string }[];
       };
+      public_price_inputs: { Args: Record<string, never>; Returns: Json };
       admin_save_product: { Args: { payload: Json }; Returns: string };
       admin_save_category: { Args: { payload: Json }; Returns: string };
       admin_save_collection: { Args: { payload: Json }; Returns: string };

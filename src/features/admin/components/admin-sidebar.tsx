@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  BadgeCheck,
   Boxes,
   FileText,
   FolderTree,
@@ -23,6 +24,7 @@ import { cn } from "@/lib/utils";
 import type { AdminNavGroup } from "../navigation";
 
 const icons: Record<string, LucideIcon> = {
+  BadgeCheck,
   Boxes,
   FileText,
   FolderTree,

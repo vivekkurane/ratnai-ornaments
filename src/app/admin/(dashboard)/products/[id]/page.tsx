@@ -14,10 +14,13 @@ import {
 import { Flash } from "@/features/admin/components/flash";
 import { InlineAction, PageHeading, Section } from "@/features/admin/components/form-kit";
 import { ImagesSection } from "@/features/admin/components/images-section";
+import { PricingSection } from "@/features/admin/components/pricing-section";
 import { ProductForm } from "@/features/admin/components/product-form";
 import { StatusBadge } from "@/features/admin/components/status-badge";
 import { VariantsSection } from "@/features/admin/components/variants-section";
 import { CATALOG_ROLES } from "@/features/admin/navigation";
+import { getAdminPriceContext, getCategoryMakingCharges } from "@/features/admin/pricing/queries";
+import { previewPricing } from "@/features/pricing/preview";
 import { requireAdmin } from "@/lib/auth/guards";
 
 export const metadata: Metadata = { title: "Edit product" };
@@ -31,13 +34,33 @@ const dateTime = new Intl.DateTimeFormat("en-IN", {
 async function EditProduct({ params }: { params: Promise<{ id: string }> }) {
   await requireAdmin(CATALOG_ROLES);
   const { id } = await params;
-  const [product, categories, collections, purityGrades] = await Promise.all([
-    getAdminProduct(id),
-    getAdminCategories(),
-    getAdminCollections(),
-    getPurityGrades(),
-  ]);
+  const [product, categories, collections, purityGrades, categoryMaking, priceContext] =
+    await Promise.all([
+      getAdminProduct(id),
+      getAdminCategories(),
+      getAdminCollections(),
+      getPurityGrades(),
+      getCategoryMakingCharges(),
+      getAdminPriceContext(),
+    ]);
   if (!product) notFound();
+  const catMaking = categoryMaking.find((c) => c.id === product.categoryId)?.making ?? null;
+  const preview = previewPricing(priceContext, {
+    status: product.status,
+    displayMode: product.priceDisplayMode,
+    purityGradeId: product.purityGradeId,
+    purityVerified: product.purityVerified,
+    netWeight: product.netWeight,
+    making: product.making,
+    categoryMaking: catMaking,
+    variants: product.variants.map((v) => ({
+      id: v.id,
+      label: [v.sku, v.sizeLabel, v.variantLabel].filter(Boolean).join(" · "),
+      netWeight: v.netWeight,
+      making: v.making,
+      isActive: v.isActive,
+    })),
+  });
   const name = product.translations.en?.name ?? product.code;
 
   return (
@@ -75,6 +98,14 @@ async function EditProduct({ params }: { params: Promise<{ id: string }> }) {
         productId={product.id}
         productCode={product.code}
         variants={product.variants}
+      />
+      <PricingSection
+        key={"pricing-" + product.updatedAt}
+        productId={product.id}
+        displayMode={product.priceDisplayMode}
+        making={product.making}
+        categoryMaking={catMaking}
+        preview={preview}
       />
       <ImagesSection productId={product.id} images={product.images} />
       <Section

@@ -16,6 +16,8 @@ import {
   Section,
   SubmitButton,
 } from "./form-kit";
+import { describeMaking } from "../pricing/format";
+import { MakingFields } from "./pricing-forms";
 import { StatusBadge } from "./status-badge";
 
 function VariantFields({
@@ -96,7 +98,7 @@ function VariantFields({
             />
           )}
         </Field>
-        <Field name="net_weight_g" label="Net weight (g)">
+        <Field name="net_weight_g" label="Net weight (g)" hint="Empty = product's net weight.">
           {(p) => (
             <input
               {...p}
@@ -124,6 +126,7 @@ function VariantFields({
           />
         </div>
       </div>
+      <MakingFields value={variant?.making ?? null} inheritLabel="Same as product" />
       <div className="flex justify-end gap-2">
         {onDone && variant ? (
           <Button type="button" variant="outline" onClick={onDone}>
@@ -167,6 +170,9 @@ export function VariantsSection({
                 <th scope="col" className="px-3 py-2 font-medium">
                   Net g
                 </th>
+                <th scope="col" className="px-3 py-2 font-medium">
+                  Making
+                </th>
                 <th scope="col" className="px-3 py-2 text-right font-medium">
                   Stock
                 </th>
@@ -182,7 +188,7 @@ export function VariantsSection({
               {variants.map((v) =>
                 editing === v.id ? (
                   <tr key={v.id}>
-                    <td colSpan={6} className="bg-muted/20 p-4">
+                    <td colSpan={7} className="bg-muted/20 p-4">
                       <VariantFields
                         productId={productId}
                         productCode={productCode}
@@ -198,6 +204,9 @@ export function VariantsSection({
                       {[v.sizeLabel, v.variantLabel].filter(Boolean).join(" · ")}
                     </td>
                     <td className="px-3 py-2 tabular-nums">{v.netWeight ?? "—"}</td>
+                    <td className="px-3 py-2 text-xs">
+                      {v.making ? describeMaking(v.making) : "Same as product"}
+                    </td>
                     <td className="px-3 py-2 text-right tabular-nums">
                       <Link
                         href={`/admin/inventory?variant=${v.id}`}
